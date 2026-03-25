@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>365 com Deus – Transforme sua vida espiritual em 365 dias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       VARIÁVEIS E RESET
+    ============================================================ */
+    :root {
+      --black:   #000000;
+      --white:   #FFFFFF;
+      --orange:  #FFA500;
+      --orange2: #FF8C00;
+      --gray1:   #111111;
+      --gray2:   #1a1a1a;
+      --gray3:   #2a2a2a;
+      --gray-text: #aaaaaa;
+      --font-title: 'Cinzel', serif;
+      --font-body:  'Lato', sans-serif;
+      --radius: 8px;
+      --transition: 0.35s ease;
+      --max-w: 1100px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a  { text-decoration: none; color: inherit; }
+
+    /* ============================================================
+       UTILITÁRIOS
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section {
+      padding: 7rem 0;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-title);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--gray-text);
+      max-width: 600px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* FADE-IN on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ============================================================
+       BOTÃO CTA
+    ============================================================ */
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--orange);
+      color: var(--black);
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      padding: 1rem 2.4rem;
+      border-radius: 4px;
+      border: 2px solid var(--orange);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-cta::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.08);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .btn-cta:hover {
+      background: transparent;
+      color: var(--orange);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(255,165,0,0.35);
+    }
+    .btn-cta:hover::after { opacity: 1; }
+
+    .btn-cta-outline {
+      background: transparent;
+      color: var(--orange);
+    }
+    .btn-cta-outline:hover {
+      background: var(--orange);
+      color: var(--black);
+    }
+
+    /* ============================================================
+       DIVIDER
+    ============================================================ */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--orange);
+      margin-bottom: 2rem;
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.2rem 0;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(0,0,0,0.95);
+      box-shadow: 0 2px 20px rgba(255,165,0,0.15);
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-title);
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: 0.05em;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-cta {
+      font-size: 0.85rem;
+      padding: 0.6rem 1.4rem;
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    /* radial glow behind hero text */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%; left: -5%;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(255,165,0,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* subtle cross / light rays */
+    .hero-bg-cross {
+      position: absolute;
+      top: 50%; right: 8%;
+      transform: translateY(-50%);
+      width: 420px; height: 420px;
+      opacity: 0.04;
+      pointer-events: none;
+    }
+
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    .hero-title {
+      font-family: var(--font-title);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title .highlight {
+      color: var(--orange);
+      position: relative;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--gray-text);
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: var(--gray-text);
+    }
+    .hero-trust svg {
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    /* Ebook mock */
+    .hero-book {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .book-cover {
+      width: 280px;
+      aspect-ratio: 2/3;
+      background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+      border-radius: 6px 14px 14px 6px;
+      box-shadow:
+        -6px 6px 0 #333,
+        -12px 12px 0 #222,
+        0 40px 80px rgba(255,165,0,0.2),
+        0 0 0 1px rgba(255,165,0,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+    .book-cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(255,165,0,0.08), transparent 70%);
+    }
+    .book-cover .book-cross {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--orange);
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+    @keyframes pulse-glow {
+      0%,100% { text-shadow: 0 0 10px rgba(255,165,0,0.4); }
+      50%      { text-shadow: 0 0 30px rgba(255,165,0,0.9); }
+    }
+    .book-cover .book-title {
+      font-family: var(--font-title);
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .book-cover .book-title span { color: var(--orange); }
+    .book-cover .book-subtitle {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray-text);
+    }
+    .book-cover .book-days {
+      position: absolute;
+      bottom: 1.5rem;
+      font-family: var(--font-title);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--orange);
+      opacity: 0.8;
+    }
+    .book-spine {
+      position: absolute;
+      left: -14px; top: 0; bottom: 0;
+      width: 14px;
+      background: linear-gradient(180deg, #333 0%, #1a1a1a 100%);
+      border-radius: 4px 0 0 4px;
+    }
+
+    /* glow ring behind book */
+    .book-glow {
+      position: absolute;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,165,0,0.1) 0%, transparent 70%);
+      z-index: -1;
+    }
+
+    /* ============================================================
+       BENEFITS
+    ============================================================ */
+    .benefits {
+      background: var(--gray1);
+      border-top: 1px solid #1e1e1e;
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    .benefits-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .benefits-header .section-sub {
+      margin: 0 auto;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .benefit-card {
+      background: var(--gray2);
+      border: 1px solid #2a2a2a;
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .benefit-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--orange);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .benefit-card:hover {
+      border-color: rgba(255,165,0,0.3);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .benefit-card:hover::before { opacity: 1; }
+
+    .benefit-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      background: rgba(255,165,0,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      transition: background var(--transition);
+    }
+    .benefit-card:hover .benefit-icon {
+      background: rgba(255,165,0,0.2);
+    }
+    .benefit-title {
+      font-family: var(--font-title);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--white);
+    }
+    .benefit-desc {
+      font-size: 0.9rem;
+      color: var(--gray-text);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       APP (Faith365)
+    ============================================================ */
+    .app-section .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .app-phone {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .phone-frame {
+      width: 240px;
+      aspect-ratio: 9/19.5;
+      background: var(--gray2);
+      border-radius: 36px;
+      border: 2px solid #333;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,165,0,0.08);
+      overflow: hidden;
+      position: relative;
+      animation: float 5s ease-in-out infinite;
+    }
+    .phone-notch {
+      position: absolute;
+      top: 10px; left: 50%;
+      transform: translateX(-50%);
+      width: 80px; height: 22px;
+      background: #0a0a0a;
+      border-radius: 12px;
+      z-index: 2;
+    }
+    .phone-screen {
+      position: absolute;
+      inset: 0;
+      padding: 3rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .phone-header {
+      font-family: var(--font-title);
+      font-size: 0.75rem;
+      color: var(--orange);
+      text-align: center;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.25rem;
+    }
+    .phone-verse {
+      background: rgba(255,165,0,0.08);
+      border: 1px solid rgba(255,165,0,0.2);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-size: 0.62rem;
+      color: var(--gray-text);
+      line-height: 1.6;
+      font-style: italic;
+    }
+    .phone-verse span { color: var(--orange); font-weight: 700; }
+    .phone-streak {
+      display: flex;
+      gap: 0.4rem;
+      justify-content: center;
+    }
+    .streak-dot {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(255,165,0,0.15);
+      border: 1px solid rgba(255,165,0,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.45rem;
+    }
+    .streak-dot.active { background: var(--orange); border-color: var(--orange); }
+    .phone-progress {
+      background: #1a1a1a;
+      border-radius: 8px;
+      padding: 0.6rem;
+    }
+    .progress-label {
+      font-size: 0.55rem;
+      color: var(--gray-text);
+      margin-bottom: 0.35rem;
+    }
+    .progress-bar {
+      height: 6px;
+      background: #2a2a2a;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 42%;
+      background: linear-gradient(90deg, var(--orange), var(--orange2));
+      border-radius: 99px;
+      animation: progress-anim 2s ease infinite alternate;
+    }
+    @keyframes progress-anim {
+      from { width: 42%; }
+      to   { width: 48%; }
+    }
+    .phone-medals {
+      display: flex;
+      gap: 0.4rem;
+      justify-content: center;
+    }
+    .medal {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,165,0,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      background: rgba(255,165,0,0.05);
+    }
+    .medal.earned { border-color: var(--orange); background: rgba(255,165,0,0.12); }
+
+    .phone-glow {
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,165,0,0.08) 0%, transparent 70%);
+      z-index: -1;
+    }
+
+    .app-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .app-feature {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .app-feature-icon {
+      width: 44px; height: 44px;
+      flex-shrink: 0;
+      background: rgba(255,165,0,0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .app-feature-text h4 {
+      font-family: var(--font-title);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+    .app-feature-text p {
+      font-size: 0.88rem;
+      color: var(--gray-text);
+    }
+
+    /* ============================================================
+       PARA QUEM É
+    ============================================================ */
+    .target-section {
+      background: var(--gray1);
+    }
+    .target-section .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .target-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .target-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .target-check {
+      width: 28px; height: 28px;
+      flex-shrink: 0;
+      background: var(--orange);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      color: var(--black);
+      font-weight: 900;
+      margin-top: 2px;
+    }
+    .target-item-text strong {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+    .target-item-text span {
+      font-size: 0.88rem;
+      color: var(--gray-text);
+    }
+
+    .target-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .target-quote {
+      background: var(--gray2);
+      border: 1px solid #2a2a2a;
+      border-left: 4px solid var(--orange);
+      padding: 2.5rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      max-width: 400px;
+    }
+    .target-quote-text {
+      font-family: var(--font-title);
+      font-size: 1.35rem;
+      line-height: 1.5;
+      font-style: italic;
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+    .target-quote-ref {
+      font-size: 0.78rem;
+      color: var(--orange);
+      letter-spacing: 0.1em;
+    }
+
+    /* ============================================================
+       PROVA / AUTORIDADE
+    ============================================================ */
+    .proof-section {
+      text-align: center;
+    }
+    .proof-section .container { max-width: 800px; }
+    .proof-numbers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    .proof-number {
+      padding: 2rem 1rem;
+      border: 1px solid #2a2a2a;
+      border-radius: var(--radius);
+      background: var(--gray2);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .proof-number:hover {
+      border-color: rgba(255,165,0,0.3);
+      transform: translateY(-4px);
+    }
+    .proof-number-value {
+      font-family: var(--font-title);
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--orange);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .proof-number-label {
+      font-size: 0.82rem;
+      color: var(--gray-text);
+    }
+
+    .proof-text {
+      font-size: 1.05rem;
+      color: var(--gray-text);
+      line-height: 1.9;
+      margin-bottom: 2.5rem;
+    }
+    .proof-text strong { color: var(--white); }
+
+    /* Testimonial cards */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+      text-align: left;
+    }
+    .testimonial-card {
+      background: var(--gray2);
+      border: 1px solid #2a2a2a;
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      font-family: var(--font-title);
+      font-size: 5rem;
+      color: rgba(255,165,0,0.1);
+      position: absolute;
+      top: -10px; left: 16px;
+      line-height: 1;
+    }
+    .testimonial-stars {
+      color: var(--orange);
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+    .testimonial-text {
+      font-size: 0.88rem;
+      color: var(--gray-text);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+    .testimonial-author strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .testimonial-author span {
+      font-size: 0.75rem;
+      color: var(--orange);
+    }
+
+    /* ============================================================
+       OFERTA / PRICING
+    ============================================================ */
+    .offer-section {
+      background: var(--gray1);
+    }
+    .offer-section .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .offer-box {
+      background: var(--black);
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .offer-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--orange2));
+    }
+    .offer-badge {
+      display: inline-block;
+      background: rgba(255,165,0,0.12);
+      border: 1px solid rgba(255,165,0,0.3);
+      color: var(--orange);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 99px;
+      margin-bottom: 1.5rem;
+    }
+    .offer-product-name {
+      font-family: var(--font-title);
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+    .offer-desc {
+      font-size: 0.88rem;
+      color: var(--gray-text);
+      margin-bottom: 2rem;
+    }
+
+    .offer-price-area {
+      margin-bottom: 2rem;
+    }
+    .offer-original-price {
+      font-size: 0.88rem;
+      color: var(--gray-text);
+      text-decoration: line-through;
+      margin-bottom: 0.25rem;
+    }
+    .offer-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+    }
+    .offer-currency { font-size: 1.5rem; font-weight: 700; color: var(--white); }
+    .offer-amount {
+      font-family: var(--font-title);
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .offer-once {
+      font-size: 0.78rem;
+      color: var(--gray-text);
+      align-self: flex-end;
+      padding-bottom: 0.5rem;
+    }
+
+    .offer-includes {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .offer-includes li {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      align-items: flex-start;
+    }
+    .offer-includes li span:first-child {
+      color: var(--orange);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .offer-cta { width: 100%; text-align: center; font-size: 1.05rem; padding: 1.2rem; }
+
+    .offer-safe {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--gray-text);
+      margin-top: 1rem;
+    }
+
+    /* Offer right column */
+    .offer-bonuses h3 {
+      font-family: var(--font-title);
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+    }
+    .bonus-card {
+      background: var(--gray2);
+      border: 1px solid #2a2a2a;
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1rem;
+      transition: border-color var(--transition);
+    }
+    .bonus-card:hover { border-color: rgba(255,165,0,0.25); }
+    .bonus-icon { font-size: 1.75rem; flex-shrink: 0; }
+    .bonus-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 0.2rem;
+    }
+    .bonus-desc { font-size: 0.8rem; color: var(--gray-text); }
+    .bonus-value {
+      font-size: 0.75rem;
+      color: var(--orange);
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    /* ============================================================
+       GARANTIA
+    ============================================================ */
+    .guarantee-section {
+      text-align: center;
+    }
+    .guarantee-section .container { max-width: 720px; }
+
+    .guarantee-badge {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 3px solid var(--orange);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 2rem;
+      background: rgba(255,165,0,0.05);
+      box-shadow: 0 0 40px rgba(255,165,0,0.15);
+    }
+    .guarantee-days {
+      font-family: var(--font-title);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .guarantee-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .guarantee-title {
+      font-family: var(--font-title);
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .guarantee-text {
+      font-size: 0.95rem;
+      color: var(--gray-text);
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+
+    /* ============================================================
+       FINAL CTA
+    ============================================================ */
+    .final-cta {
+      background: var(--gray1);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 400px;
+      background: radial-gradient(ellipse, rgba(255,165,0,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .final-cta .section-title { font-size: clamp(2rem, 5vw, 3.5rem); }
+    .final-cta-btn {
+      font-size: 1.15rem;
+      padding: 1.3rem 3rem;
+      margin-top: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .final-cta-note {
+      font-size: 0.82rem;
+      color: var(--gray-text);
+    }
+    .final-cta-note span { color: var(--orange); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      padding: 2.5rem 0;
+      border-top: 1px solid #1a1a1a;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: var(--font-title);
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .footer-logo span { color: var(--orange); }
+    .footer-text {
+      font-size: 0.78rem;
+      color: var(--gray-text);
+    }
+
+    /* ============================================================
+       RESPONSIVE – TABLET / MOBILE
+    ============================================================ */
+    @media (max-width: 900px) {
+      .hero .container,
+      .app-section .container,
+      .target-section .container,
+      .offer-section .container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .hero-book { order: -1; }
+      .app-phone { order: -1; }
+      .proof-numbers { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 5rem 0; }
+      .hero-title { font-size: 2rem; }
+      .proof-numbers { grid-template-columns: 1fr; }
+      .offer-amount { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-logo">365<span>.</span>com Deus</div>
+      <!-- 🔗 Substitua o href pelo link da Hotmart -->
+      <a href="https://hotmart.com/seulink" target="_blank" rel="noopener" class="btn-cta nav-cta">Comprar Agora</a>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <!-- decorative SVG rays -->
+    <svg class="hero-bg-cross" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="white">
+      <rect x="45" y="5" width="10" height="90" rx="4"/>
+      <rect x="5" y="38" width="90" height="10" rx="4"/>
+    </svg>
+
+    <div class="container">
+      <!-- TEXT -->
+      <div class="hero-content">
+        <div class="hero-eyebrow reveal">Jornada Espiritual</div>
+
+        <h1 class="hero-title reveal reveal-delay-1">
+          Transforme sua vida<br />
+          espiritual em<br />
+          <span class="highlight">365 dias</span>
+        </h1>
+
+        <p class="hero-subtitle reveal reveal-delay-2">
+          Um e-book devocional completo para guiar cada um dos seus 365 dias com propósito, fé e disciplina espiritual — acompanhado do app <strong>Faith365</strong>.
+        </p>
+
+        <div class="hero-actions reveal reveal-delay-3">
+          <!-- 🔗 Substitua o href pelo link da Hotmart -->
+          <a href="https://hotmart.com/seulink" target="_blank" rel="noopener" class="btn-cta">
+            ✦ Começar Agora
+          </a>
+          <a href="#oferta" class="btn-cta btn-cta-outline">Ver a oferta →</a>
+        </div>
+
+        <div class="hero-trust reveal reveal-delay-4">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Garantia de 7 dias • Acesso imediato • Pagamento seguro
+        </div>
+      </div>
+
+      <!-- BOOK MOCKUP -->
+      <div class="hero-book reveal reveal-delay-2">
+        <div class="book-glow"></div>
+        <div class="book-cover">
+          <div class="book-spine"></div>
+          <div class="book-cross">✝</div>
+          <div class="book-title"><span>365</span><br/>com Deus</div>
+          <div class="book-subtitle">Devocional Diário</div>
+          <div class="book-days">365 DIAS · 365 REFLEXÕES</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BENEFITS
+  ============================================================ -->
+  <section class="section benefits" id="beneficios">
+    <div class="container">
+      <div class="benefits-header reveal">
+        <span class="section-label">O que você recebe</span>
+        <h2 class="section-title">Cada dia, uma nova semente<br/>plantada na sua fé</h2>
+        <p class="section-sub">O e-book foi criado para ser simples de usar, profundo em significado e transformador em prática.</p>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card reveal reveal-delay-1">
+          <div class="benefit-icon">📖</div>
+          <div class="benefit-title">Versículo Diário</div>
+          <p class="benefit-desc">Um versículo cuidadosamente selecionado para cada dia do ano, com contexto e aplicação prática para a sua rotina.</p>
+        </div>
+        <div class="benefit-card reveal reveal-delay-2">
+          <div class="benefit-icon">💭</div>
+          <div class="benefit-title">Reflexões Curtas</div>
+          <p class="benefit-desc">Reflexões objetivas e poderosas para meditação matinal. Menos de 5 minutos por dia para transformar a sua perspectiva.</p>
+        </div>
+        <div class="benefit-card reveal reveal-delay-3">
+          <div class="benefit-icon">🎯</div>
+          <div class="benefit-title">Desafios Práticos</div>
+          <p class="benefit-desc">Ações concretas para aplicar a palavra de Deus no cotidiano — no trabalho, nas relações, na sua vida interior.</p>
+        </div>
+        <div class="benefit-card reveal reveal-delay-4">
+          <div class="benefit-icon">✨</div>
+          <div class="benefit-title">Frases Motivacionais</div>
+          <p class="benefit-desc">Frases de fé e esperança para fortalecer seu ânimo nos dias difíceis e celebrar as conquistas com gratidão.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       APP FAITH365
+  ============================================================ -->
+  <section class="section app-section" id="app">
+    <div class="container">
+      <!-- PHONE MOCKUP -->
+      <div class="app-phone reveal">
+        <div class="phone-glow"></div>
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-header">✝ Faith365</div>
+            <div class="phone-verse">
+              <span>Devocional do Dia:</span><br/>
+              "Tudo posso naquele que me<br/>fortalece." — Fp 4:13
+            </div>
+            <div class="phone-streak">
+              <div class="streak-dot active">🔥</div>
+              <div class="streak-dot active">🔥</div>
+              <div class="streak-dot active">🔥</div>
+              <div class="streak-dot active">🔥</div>
+              <div class="streak-dot active">🔥</div>
+              <div class="streak-dot">○</div>
+              <div class="streak-dot">○</div>
+            </div>
+            <div class="phone-progress">
+              <div class="progress-label">Progresso: Dia 42 / 365</div>
+              <div class="progress-bar"><div class="progress-fill"></div></div>
+            </div>
+            <div class="phone-medals">
+              <div class="medal earned">🥇</div>
+              <div class="medal earned">📿</div>
+              <div class="medal earned">✝</div>
+              <div class="medal">🌟</div>
+              <div class="medal">👑</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEXT -->
+      <div class="app-text reveal reveal-delay-2">
+        <span class="section-label">Faith365 App</span>
+        <h2 class="section-title">Seu companheiro<br/>espiritual diário</h2>
+        <div class="divider"></div>
+        <p class="section-sub">O app Faith365 foi criado para ser o complemento perfeito do e-book — acompanhando você em cada passo da jornada, garantindo consistência e progresso visível.</p>
+
+        <div class="app-features">
+          <div class="app-feature reveal reveal-delay-2">
+            <div class="app-feature-icon">📊</div>
+            <div class="app-feature-text">
+              <h4>Acompanhamento de Progresso</h4>
+              <p>Visualize sua evolução dia a dia, semana a semana. Veja o quanto você cresceu na fé com dados reais.</p>
+            </div>
+          </div>
+          <div class="app-feature reveal reveal-delay-3">
+            <div class="app-feature-icon">📓</div>
+            <div class="app-feature-text">
+              <h4>Diário Espiritual</h4>
+              <p>Registre suas reflexões, orações e gratidão. Um espaço íntimo para encontros diários com Deus.</p>
+            </div>
+          </div>
+          <div class="app-feature reveal reveal-delay-4">
+            <div class="app-feature-icon">🏆</div>
+            <div class="app-feature-text">
+              <h4>Gamificação com Medalhas</h4>
+              <p>Ganhe medalhas e conquistas por constância. A disciplina espiritual nunca foi tão motivante.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PARA QUEM É
+  ============================================================ -->
+  <section class="section target-section" id="para-quem">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Para quem é</span>
+        <h2 class="section-title">Se você se identifica<br/>com algum desses…</h2>
+        <div class="divider"></div>
+
+        <ul class="target-list">
+          <li class="target-item reveal reveal-delay-1">
+            <div class="target-check">✓</div>
+            <div class="target-item-text">
+              <strong>Quer crescer na fé, mas não sabe por onde começar</strong>
+              <span>365 com Deus oferece um caminho claro, simples e diário para aprofundar sua vida espiritual.</span>
+            </div>
+          </li>
+          <li class="target-item reveal reveal-delay-2">
+            <div class="target-check">✓</div>
+            <div class="target-item-text">
+              <strong>Não consegue manter disciplina espiritual</strong>
+              <span>Com reflexões de 5 minutos e o app Faith365, manter uma rotina com Deus se torna natural e prazerosa.</span>
+            </div>
+          </li>
+          <li class="target-item reveal reveal-delay-3">
+            <div class="target-check">✓</div>
+            <div class="target-item-text">
+              <strong>Quer se aproximar mais de Deus no dia a dia</strong>
+              <span>Não é preciso reservar horas — cada dia traz um momento especial de encontro e renovação.</span>
+            </div>
+          </li>
+          <li class="target-item reveal reveal-delay-4">
+            <div class="target-check">✓</div>
+            <div class="target-item-text">
+              <strong>Busca propósito, paz e direção na vida</strong>
+              <span>A Palavra de Deus tem respostas para cada desafio. 365 com Deus te conecta a essa sabedoria todos os dias.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- QUOTE -->
+      <div class="target-visual reveal reveal-delay-2">
+        <div class="target-quote">
+          <p class="target-quote-text">"Não foi o barulho que mudou minha vida. Foi o silêncio de 5 minutos com Deus, todo dia, por um ano."</p>
+          <div class="target-quote-ref">— A transformação que você está prestes a viver</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROVA / AUTORIDADE
+  ============================================================ -->
+  <section class="section proof-section" id="prova">
+    <div class="container">
+      <span class="section-label reveal">Resultados reais</span>
+      <h2 class="section-title reveal reveal-delay-1">O que acontece quando<br/>você dá um passo cada dia</h2>
+
+      <div class="proof-numbers">
+        <div class="proof-number reveal reveal-delay-1">
+          <span class="proof-number-value">365</span>
+          <span class="proof-number-label">Reflexões diárias incluídas</span>
+        </div>
+        <div class="proof-number reveal reveal-delay-2">
+          <span class="proof-number-value">5 min</span>
+          <span class="proof-number-label">Apenas 5 minutos por dia</span>
+        </div>
+        <div class="proof-number reveal reveal-delay-3">
+          <span class="proof-number-value">1 ano</span>
+          <span class="proof-number-label">De transformação consistente</span>
+        </div>
+      </div>
+
+      <p class="proof-text reveal">
+        Pesquisas mostram que <strong>hábitos diários de apenas 5 minutos</strong>, mantidos por 365 dias, produzem mudanças mais profundas do que retiros esporádicos ou estudos intensivos. O segredo não é a intensidade — é a <strong>consistência</strong>.<br/><br/>
+        365 com Deus foi criado exatamente para isso: <strong>tornar a disciplina espiritual alcançável, leve e transformadora</strong> para pessoas reais, com rotinas reais.
+      </p>
+
+      <!-- Testimonials (fictitious) -->
+      <div class="testimonials">
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Nunca consegui manter um devocional por mais de uma semana. Com 365 com Deus, já estou no dia 87 e não quero parar. É curto, é profundo e é transformador."</p>
+          <div class="testimonial-author">
+            <strong>Ana Paula M.</strong>
+            <span>Mãe e empreendedora</span>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"O app Faith365 me ajudou a criar o hábito sem esforço. As medalhas parecem bobagem, mas funcionam — você quer manter o streak e acaba criando a disciplina."</p>
+          <div class="testimonial-author">
+            <strong>Carlos Eduardo R.</strong>
+            <span>Professor universitário</span>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Virei os 365 dias. Foi a melhor decisão que tomei. Minha paz, minhas relações, minha fé — tudo mudou. Vale muito mais do que o preço."</p>
+          <div class="testimonial-author">
+            <strong>Fernanda S.</strong>
+            <span>Terapeuta holística</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       OFERTA
+  ============================================================ -->
+  <section class="section offer-section" id="oferta">
+    <div class="container">
+      <!-- PRICING BOX -->
+      <div class="offer-box reveal">
+        <div class="offer-badge">Oferta Especial de Lançamento</div>
+        <div class="offer-product-name">365 com Deus + Faith365 App</div>
+        <p class="offer-desc">E-book devocional completo + acesso ao app complementar</p>
+
+        <div class="offer-price-area">
+          <div class="offer-original-price">De: R$ 97,00</div>
+          <div class="offer-price">
+            <span class="offer-currency">R$</span>
+            <span class="offer-amount">19<small style="font-size:2rem">,90</small></span>
+            <span class="offer-once">pagamento único</span>
+          </div>
+        </div>
+
+        <ul class="offer-includes">
+          <li><span>✦</span><span>E-book "365 com Deus" em PDF (365 reflexões)</span></li>
+          <li><span>✦</span><span>Acesso ao app Faith365 por 12 meses</span></li>
+          <li><span>✦</span><span>Plano de leitura anual estruturado</span></li>
+          <li><span>✦</span><span>Bônus: 30 orações guiadas em áudio</span></li>
+          <li><span>✦</span><span>Garantia incondicional de 7 dias</span></li>
+        </ul>
+
+        <!-- 🔗 Substitua o href pelo link da Hotmart -->
+        <a href="https://hotmart.com/seulink" target="_blank" rel="noopener" class="btn-cta offer-cta">
+          ✝ Quero minha transformação agora
+        </a>
+
+        <div class="offer-safe">
+          🔒 Compra 100% segura · Hotmart · Pix, Cartão, Boleto
+        </div>
+      </div>
+
+      <!-- BONUSES -->
+      <div class="offer-bonuses reveal reveal-delay-2">
+        <h3>O que está incluído</h3>
+
+        <div class="bonus-card">
+          <div class="bonus-icon">📕</div>
+          <div>
+            <div class="bonus-title">E-book 365 com Deus</div>
+            <div class="bonus-desc">365 páginas de versículos, reflexões e desafios práticos para cada dia do ano.</div>
+            <div class="bonus-value">Valor: R$ 47</div>
+          </div>
+        </div>
+
+        <div class="bonus-card">
+          <div class="bonus-icon">📱</div>
+          <div>
+            <div class="bonus-title">App Faith365 – 12 meses</div>
+            <div class="bonus-desc">Progresso, diário espiritual e gamificação direto no seu celular.</div>
+            <div class="bonus-value">Valor: R$ 37</div>
+          </div>
+        </div>
+
+        <div class="bonus-card">
+          <div class="bonus-icon">🎧</div>
+          <div>
+            <div class="bonus-title">Bônus: 30 Orações em Áudio</div>
+            <div class="bonus-desc">Orações guiadas para os momentos mais desafiadores da vida.</div>
+            <div class="bonus-value">Valor: R$ 19 — GRÁTIS</div>
+          </div>
+        </div>
+
+        <div class="bonus-card">
+          <div class="bonus-icon">📅</div>
+          <div>
+            <div class="bonus-title">Bônus: Plano Anual Estruturado</div>
+            <div class="bonus-desc">Um calendário temático para orientar sua jornada mês a mês.</div>
+            <div class="bonus-value">Valor: R$ 9 — GRÁTIS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GARANTIA
+  ============================================================ -->
+  <section class="section guarantee-section" id="garantia">
+    <div class="container">
+      <div class="guarantee-badge reveal">
+        <div class="guarantee-days">7</div>
+        <div class="guarantee-label">dias de garantia</div>
+      </div>
+
+      <h2 class="guarantee-title reveal reveal-delay-1">Risco zero. Fé total.</h2>
+      <p class="guarantee-text reveal reveal-delay-2">
+        Se nos primeiros <strong>7 dias</strong> você sentir que 365 com Deus não foi feito para você, basta enviar um e-mail e devolveremos <strong>100% do seu investimento</strong>, sem perguntas e sem burocracia.<br/><br/>
+        Acreditamos tanto no poder transformador deste material que deixamos a decisão em suas mãos. Você não tem nada a perder — só uma vida espiritual mais rica a ganhar.
+      </p>
+
+      <!-- 🔗 Substitua o href pelo link da Hotmart -->
+      <a href="https://hotmart.com/seulink" target="_blank" rel="noopener" class="btn-cta reveal reveal-delay-3">
+        Sim, quero começar agora →
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FINAL CTA
+  ============================================================ -->
+  <section class="section final-cta">
+    <div class="container">
+      <span class="section-label reveal">Chegou a hora</span>
+      <h2 class="section-title reveal reveal-delay-1">
+        Sua jornada de 365 dias<br />
+        começa com <span style="color:var(--orange)">um clique</span>
+      </h2>
+      <p class="section-sub reveal reveal-delay-2" style="margin: 0 auto 0.5rem;">
+        Não espere o momento perfeito. O momento perfeito é agora.
+      </p>
+
+      <!-- 🔗 Substitua o href pelo link da Hotmart -->
+      <a href="https://hotmart.com/seulink" target="_blank" rel="noopener" class="btn-cta final-cta-btn reveal reveal-delay-3">
+        ✝ Quero começar minha jornada agora
+      </a>
+
+      <p class="final-cta-note reveal reveal-delay-4">
+        Apenas <span>R$ 19,90</span> · Acesso imediato · <span>Garantia de 7 dias</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-logo">365<span>.</span>com Deus</div>
+      <p class="footer-text">
+        © 2025 365 com Deus. Todos os direitos reservados.<br/>
+        Este produto é distribuído pela plataforma Hotmart. Os depoimentos apresentados representam experiências individuais.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // ── Navbar scroll effect ──────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    // ── Scroll-reveal (IntersectionObserver) ─────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer  = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Smooth anchor links ───────────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
